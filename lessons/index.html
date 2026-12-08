@@ -289,7 +289,8 @@ th .bi .ko { letter-spacing: 0; }
     { key: "kimmy", name: "Kimmy", alias: ["kimmy", "kimmi"] }, { key: "jacque", name: "Jacque", alias: ["jacque", "jac"] },
     { key: "donna", name: "Donna", alias: ["donna"] }, { key: "jenna", name: "Jenna", alias: ["jenna"] },
     { key: "mj", name: "MJ", alias: ["mj"] }, { key: "denise", name: "Denise", alias: ["denise"] },
-    { key: "rizza", name: "Rizza", alias: ["rizza"] }, { key: "lauren", name: "Lauren", alias: ["lauren"] },
+    { key: "jenny", name: "Jenny", alias: ["jenny"] }, { key: "lauren", name: "Lauren", alias: ["lauren"] },
+    { key: "rizza", name: "Rizza", alias: ["rizza"], former: true },   // left in Dec 2026; listed only while a student's latest block is still hers
   ];
   const normT = s => { const v = String(s || "").trim().toLowerCase(); const t = TEACHERS.find(t => t.alias.includes(v)); return t ? t.key : (v ? v.replace(/[^a-z0-9]+/g, "-") : "none"); };
   const tName = k => (TEACHERS.find(t => t.key === k) || { name: k === "none" ? "Unassigned 미지정" : k }).name;
@@ -408,7 +409,7 @@ th .bi .ko { letter-spacing: 0; }
 
   // ---------- views ----------
   function renderTeachers() {
-    const keys = [...TEACHERS.map(t => t.key), ...new Set(students.map(s => s.tk).filter(k => !TEACHERS.some(t => t.key === k)))];
+    const keys = [...TEACHERS.filter(t => !t.former || students.some(s => s.tk === t.key)).map(t => t.key),...new Set(students.map(s => s.tk).filter(k => !TEACHERS.some(t => t.key === k)))];
     const base = location.origin + location.pathname;
     $view.innerHTML = `
       <div class="group" style="gap:16px">
