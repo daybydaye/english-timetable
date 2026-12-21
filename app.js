@@ -35,11 +35,11 @@ var view={teacher:sget('tt.teacher'),brush:'open',pick:null,req:false,sname:lget
 
 function toMin(s){var p=String(s||'0:0').split(':');return (+p[0])*60+(+p[1]||0)}
 function fmt(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function times(){var st=state.settings,a=toMin(st.start),b=toMin(st.end),step=Math.max(10,+st.step||30),out=[];for(var t=a;t<b&&out.length<100;t+=step)out.push(fmt(t));return out}
+function times(T){var st=state.settings,a=toMin(st.start),b=toMin(st.end),step=Math.max(10,+st.step||30),out=[];for(var t=a;t<b&&out.length<100;t+=step)out.push(fmt(t));if(T){var seen={};out.forEach(function(x){seen[x]=1});Object.keys(state.cells).forEach(function(k){var p=k.split('|');if(p[0]===T.id&&state.cells[k]&&!seen[p[2]]&&/^\d\d:\d\d$/.test(p[2])){seen[p[2]]=1;out.push(p[2])}});out.sort()}return out} // T: 그 선생님의 칸 밖 시간(예: 20:40)도 줄로 보여 줌
 function key(t,d,tm){return t+'|'+d+'|'+tm}
 function cell(t,d,tm){return state.cells[key(t,d,tm)]||null}
 function teacher(){var ts=state.teachers;for(var i=0;i<ts.length;i++)if(ts[i].id===view.teacher)return ts[i];return ts[0]||null}
-function openCount(t){var n=0,tl=times();state.settings.days.forEach(function(d){tl.forEach(function(tm){var c=cell(t.id,d,tm);if(c&&c.s==='open')n++})});return n}
+function openCount(t){var n=0,tl=times(t);state.settings.days.forEach(function(d){tl.forEach(function(tm){var c=cell(t.id,d,tm);if(c&&c.s==='open')n++})});return n}
 function dirty(){return !!state&&JSON.stringify(state)!==savedJSON}
 function stamp(){if(!state||!state.updated)return '';var d=new Date(state.updated);if(isNaN(d))return '';return ' · Updated 업데이트 '+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function clock(m){if(m>=1440)return '24:00 (midnight · 밤 12시)';var h=Math.floor(m/60),mm=String(m%60).padStart(2,'0'),h12=h%12===0?12:h%12;return fmt(m)+' ('+h12+':'+mm+(h<12?' AM · 오전':' PM · 오후')+')'}
@@ -164,7 +164,7 @@ function render(){
   }else{
     h+='<div class="legend"><span><span class="sw open"></span>'+B('Open','예약 가능')+'</span><span><span class="sw booked"></span>'+B('Full','마감')+'</span><span><span class="sw off"></span>'+B('No class','수업 없음')+'</span></div>';
   }
-  var tl=times(),days=state.settings.days;
+  var tl=times(T),days=state.settings.days;
   h+='<div class="gridbox"><table class="grid"><thead><tr><th scope="col"></th>';
   days.forEach(function(d){h+='<th scope="col">'+B(DAYEN[d],d)+'</th>'});
   h+='</tr></thead><tbody>';
