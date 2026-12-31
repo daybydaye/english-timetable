@@ -290,6 +290,7 @@ th .bi .ko { letter-spacing: 0; }
     { key: "donna", name: "Donna", alias: ["donna"] }, { key: "jenna", name: "Jenna", alias: ["jenna"] },
     { key: "mj", name: "MJ", alias: ["mj"] }, { key: "denise", name: "Denise", alias: ["denise"] },
     { key: "jenny", name: "Jenny", alias: ["jenny"] }, { key: "lauren", name: "Lauren", alias: ["lauren"] },
+    { key: "venus", name: "Venus", alias: ["venus"] },
     { key: "rizza", name: "Rizza", alias: ["rizza"], former: true },   // left in Dec 2026; listed only while a student's latest block is still hers
   ];
   const normT = s => { const v = String(s || "").trim().toLowerCase(); const t = TEACHERS.find(t => t.alias.includes(v)); return t ? t.key : (v ? v.replace(/[^a-z0-9]+/g, "-") : "none"); };
